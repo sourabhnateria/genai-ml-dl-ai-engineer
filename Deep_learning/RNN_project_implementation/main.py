@@ -3,12 +3,13 @@ from tensorflow.keras.models import load_model
 import pickle
 from tensorflow.keras.preprocessing.sequence import pad_sequences
 import numpy as np
+import os
 
 # loading the tensorflow model for prediction
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+model = load_model(os.path.join(BASE_DIR, "model.h5"))
 
-model=load_model('model.h5')
-
-with open('tokenizer.pkl','rb') as file:
+with open(os.path.join(BASE_DIR, "tokenizer.pkl"),'rb') as file:
     tokenizer=pickle.load(file)
     
 st.title("Tweets sentiment analysis")
