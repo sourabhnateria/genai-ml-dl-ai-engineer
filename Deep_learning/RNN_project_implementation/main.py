@@ -8,7 +8,7 @@ import numpy as np
 
 model=load_model('model.h5')
 
-with open('Tokenizer.pkl','rb') as file:
+with open('tokenizer.pkl','rb') as file:
     tokenizer=pickle.load(file)
     
 st.title("Tweets sentiment analysis")
