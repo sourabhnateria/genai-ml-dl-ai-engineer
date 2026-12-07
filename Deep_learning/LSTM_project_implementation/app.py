@@ -3,10 +3,13 @@ import pickle
 import numpy as np
 from tensorflow.keras.models import load_model
 from tensorflow.keras.preprocessing.sequence import pad_sequences
+import os
 
-model=load_model('nextword_model.h5')
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+model=load_model(os.path.join(BASE_DIR,'nextword_model.h5'))
 
-with open('tokenizer.pkl','rb') as f:
+
+with open(os.path.join(BASE_DIR,'tokenizer.pkl'),'rb') as f:
     tokenizer=pickle.load(f)
 
 reverse_index={idx:word for word,idx in tokenizer.word_index.items()}
